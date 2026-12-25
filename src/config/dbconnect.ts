@@ -3,7 +3,7 @@ import { databaseUrl } from "./env";
 export async function connect () {
     try{
         await mongoose.connect(databaseUrl);
-        console.log("db connection successfull");
+        console.log("db connection successful");
     }
     catch(error) {
         console.error("Databse connection failed", error);
