@@ -19,6 +19,9 @@ app.get("/", (_req, res) => {
     res.send("<h1>HELLO JI</h1>");
 })
 
-app.use(fileupload());
+app.use(fileupload({
+    useTempFiles: true,
+    tempFileDir:"/tmp/",
+}));
 app.use("/api/v1/", uploadfile);
 
