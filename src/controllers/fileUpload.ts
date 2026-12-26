@@ -110,8 +110,16 @@ export const videoUpload= async(req: Request, res: Response) => {
 
 console.log(fileType);
   const response = await uploadToCloudinary(uploadedFile, "learning");
-   console.log(response);
+  //  console.log(response);
 
+  if(response){
+    const entry = await file.create({
+      name,
+      email,
+      tags,
+      imageUrl:response.secure_url
+    })
+  }
 
    return res.status(200).json({
     success: true,
