@@ -41,7 +41,7 @@ function issupportedType(type, supportedType) {
 }
 
 async function uploadToCloudinary(file:UploadedFile, folder:string){
-  const options = {folder};
+  const options = {folder, resource_type: "auto" as const};
    return await cloudinary.uploader.upload(file.tempFilePath, options);
 }
 
@@ -86,6 +86,45 @@ export const imageUpload = async(req: Request, res: Response) => {
   }
   catch(error){
     console.log(error);
+  }
+
+}
+
+
+export const videoUpload= async(req: Request, res: Response) => {
+
+  try{
+     const {name, email, tags} = req.body;
+
+  const uploadedFile = req.files.videoFile;
+
+  // validation
+  const fileType = path.extname(uploadedFile.name);
+  const supportedType =[".mp4"];
+  if(!issupportedType(fileType, supportedType)){
+    return res.status(400).json({
+      success: false,
+      message: "Invalid file type"
+    })
+  }
+
+console.log(fileType);
+  const response = await uploadToCloudinary(uploadedFile, "learning");
+   console.log(response);
+
+
+   return res.status(200).json({
+    success: true,
+    message: "uploaded successful"
+   })
+
+  }
+  catch(error){
+    console.log(error);
+    res.status(400).json({
+      success:false,
+      message:"something went wrong"
+    })
   }
 
 }
